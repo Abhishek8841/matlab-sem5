@@ -831,7 +831,7 @@ disp(R)
 disp(r)
 disp(r < min(size(A)))
 
-function [A,count,pivots] = ref_manual(A) 
+function [A,count,pivots] = ref_manual(A)
 
 [m,n] = size(A);
 r = 1;
@@ -852,7 +852,7 @@ for j = 1:n %for all cols we find pivots
     A([r p],:) = A([p r],:); %swapping both rows
 
     for i = r+1:m
-        factor = A(i,j)/A(r,j); 
+        factor = A(i,j)/A(r,j);
         A(i,:) = A(i,:) - factor*A(r,:);
     end
 
@@ -1316,19 +1316,27 @@ disp(pairResults)
 **Built-in solution**
 
 ```matlab
-V = [1 2 1; 2 -1 1; -1 0 3];   % Columns: u, v, w
-norms = vecnorm(V);
-pairs = [1 2; 1 3; 2 3];
-pairResults = zeros(3,2);
-for k = 1:3
-    i = pairs(k,1);
-    j = pairs(k,2);
-    p = dot(V(:,i),V(:,j));
-    c = p/(norms(i)*norms(j));
-    pairResults(k,:) = [p, acosd(max(-1,min(1,c)))];
-end
-disp(norms)
-disp(pairResults)
+u = [1;2;-1];
+v = [2;-1;0];
+w = [1;1;3];
+
+% (i) Inner products
+uv = dot(u,v);
+uw = dot(u,w);
+vw = dot(v,w);
+disp([uv uw vw]);
+
+% (ii) Norms
+nu = norm(u);
+nv = norm(v);
+nw = norm(w);
+disp([nu nv nw]);
+
+% (iii) Angles in degrees
+a1 = acosd(uv/(nu*nv));
+a2 = acosd(uw/(nu*nw));
+a3 = acosd(vw/(nv*nw));
+disp([a1 a2 a3]);
 ```
 
 #### Question 4 — Image, range, kernel, rank, nullity, and angle
