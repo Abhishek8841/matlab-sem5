@@ -2,7 +2,7 @@
 
 Each code block includes its own inputs. Run any block independently. For the two questions that explicitly ask for a function, paste the entire block into a new MATLAB script and run it. Toolbox-dependent solutions are marked.
 
-Browse the [interactive question navigator](https://abhishek8841.github.io/matlab-sem5/) to jump between labsheets and questions.
+Browse the [interactive question navigator](https://nikshrma.github.io/matlab-sem5/) to jump between labsheets and questions.
 
 ## Labsheet 1
 
